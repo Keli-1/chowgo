@@ -1,0 +1,29 @@
+:root { --bg: #fffaf5; --surface-2: #fdf0e3; --line: #f3e2d0; --text: #1f160e; --muted: #7c6a5b;
+  --primary: #f97316; --accent: #14532d; --radius: 18px; --display: 'Segoe UI Black', 'Arial Black', system-ui, sans-serif; }
+h1, h2 { font-weight: 900; }
+.brand .logo { background: var(--primary); }
+.count { background: var(--accent); color: #fff; border-radius: 99px; padding: 0 7px; font-size: .75rem; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; background: var(--accent); color: #fff; min-height: 360px; }
+.hero .copy { padding: 44px; display: grid; gap: 16px; align-content: center; }
+.hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); margin: 0; } .hero h1 span { color: #fdba74; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero form { display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 14px; max-width: 460px; } .hero input { border: 0; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero img { max-height: 220px; } .hero .copy { padding: 26px; } }
+.r-meta { display: flex; gap: 10px; color: var(--muted); font-size: .85rem; flex-wrap: wrap; }
+.closed { filter: grayscale(1); opacity: .7; }
+.banner { height: 240px; border-radius: var(--radius); overflow: hidden; position: relative; }
+.banner img { width: 100%; height: 100%; object-fit: cover; }
+.banner .info { position: absolute; inset: auto 0 0 0; padding: 24px; background: linear-gradient(transparent, #000c); color: #fff; }
+.menu-item { display: grid; grid-template-columns: 1fr 110px; gap: 14px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.menu-item img { width: 110px; height: 110px; border-radius: 12px; object-fit: cover; }
+.menu-item.off { opacity: .5; }
+.add { justify-self: start; }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 20px 0; }
+.steps div { text-align: center; font-size: .78rem; color: var(--muted); display: grid; gap: 6px; justify-items: center; }
+.steps i { width: 100%; height: 6px; border-radius: 99px; background: var(--line); }
+.steps .done i { background: var(--primary); } .steps .done { color: var(--text); font-weight: 600; }
+.steps .now i { background: repeating-linear-gradient(90deg, var(--primary) 0 10px, #fdba74 10px 20px); background-size: 40px; animation: move 1s linear infinite; }
+@keyframes move { to { background-position: 40px 0; } }
+.kcol { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
+.kcol > div { background: var(--surface-2); border-radius: 14px; padding: 10px; min-height: 240px; }
+.ticket { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); display: grid; gap: 6px; }

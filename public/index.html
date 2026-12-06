@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChowGo</title>
+<meta name="description" content="ChowGo — food delivery from local restaurants">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo">🛵</span>ChowGo</a>
+  <nav class="nav" id="nav"><a href="#/">Restaurants</a><a href="#/orders" data-role="customer">My orders</a><a href="#/kitchen" data-role="restaurant">Kitchen</a><a href="#/menu" data-role="restaurant">Menu &amp; settings</a><a href="#/rider" data-role="rider">Deliveries</a></nav>
+  <div class="userbox"><a class="btn ghost" href="#/basket" aria-label="Basket">🧺 <span id="bcount" class="count">0</span></a><span id="userbox"></span><button class="btn ghost menu-btn" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></div>
+</div></header>
+<main id="view" class="wrap"></main>
+<footer class="foot"><div class="wrap row between"><span>© ChowGo — food delivery demo</span><span>Photos: Unsplash</span></div></footer>
+<script src="/client.js"></script><script src="/app.js"></script>
+</body>
+</html>
