@@ -23,15 +23,30 @@ const restCard = (r) => html`<a class="tile ${r.is_open ? '' : 'closed'}" href="
   <div class="body"><div class="row between"><strong>${r.name}</strong>${r.rating ? html`<span class="small">★ ${r.rating}</span>` : ''}</div>
   <div class="r-meta"><span>${r.cuisine}</span><span>⏱ ${r.eta} min</span><span>🛵 ${money(r.delivery_fee)}</span>${r.is_open ? '' : html`<span class="badge err">Closed</span>`}</div></div></a>`;
 
+const CUISINE_ICON = { Ghanaian: '🍲', Burgers: '🍔', Pizza: '🍕', Healthy: '🥗', Asian: '🍜' };
+const stars5 = (r) => html`<span class="stars5" aria-label="${r || 0} stars">${'★'.repeat(Math.round(r || 5))}</span>`;
 async function home(_, q, el) {
   const [cuis, list, pop] = await Promise.all([api('/cuisines'), api('/restaurants?' + new URLSearchParams(q)), api('/popular')]);
-  el.innerHTML = String(html`${!q.q && !q.cuisine ? html`<section class="hero"><div class="copy"><h1>Hungry? <span>We're already on the way.</span></h1><p style="opacity:.85;margin:0">Order from the best kitchens near you. Pay with mobile money or card, then track your rider live.</p>
-    <form id="s"><input name="q" placeholder="Search jollof, burgers, pizza…" aria-label="Search food"><button class="btn primary">Find food</button></form></div><img src="/img/hero.jpg?w=1100" alt="Delivery rider on a scooter"></section>
-  <div class="section-title"><h2>Popular right now</h2></div><div class="grid" style="--min:200px">${pop.map((m) => html`<a class="tile" href="#/r/${m.restaurant_id}"><div class="media" style="aspect-ratio:1"><img loading="lazy" src="${m.image}" alt=""></div><div class="body"><strong>${m.name}</strong><span class="muted small">${m.restaurant}</span><b>${money(m.price)}</b></div></a>`)}</div>` : ''}
-  <div class="section-title"><h2>${q.q ? `Results for “${q.q}”` : 'Restaurants'}</h2></div>
-  <div class="row mb"><a class="chip ${!q.cuisine ? 'on' : ''}" href="#/">All</a>${cuis.map((c) => html`<a class="chip ${q.cuisine === c.name ? 'on' : ''}" href="#/?cuisine=${encodeURIComponent(c.name)}">${c.name}</a>`)}</div>
+  const rById = Object.fromEntries(list.map((r) => [r.id, r]));
+  const tab = q.tab || '';
+  const goods = pop.filter((m) => !tab || rById[m.restaurant_id]?.cuisine === tab);
+  const landing = !q.q && !q.cuisine;
+  el.innerHTML = String(html`${landing ? html`<section class="hero bleed"><div class="wrap hero__in">
+      <div class="hero__copy"><h1>Express<br><span>Home Delivery</span></h1>
+        <p>Order from the best kitchens near you. Pay with mobile money or card, then follow your rider live from the kitchen to your door.</p>
+        <form id="s" class="hero__search"><input name="q" placeholder="Search jollof, burgers, pizza…" aria-label="Search food"><button class="btn primary">Order now</button></form></div>
+      <div class="hero__art"><img src="/img/hero.jpg?w=1100" alt="Delivery rider on a scooter at night"></div></div></section>
+    <div class="cats">${cuis.slice(0, 4).map((c) => html`<a class="cat" href="#/?cuisine=${encodeURIComponent(c.name)}"><span class="cat__ic">${CUISINE_ICON[c.name] || '🍽️'}</span><b>${c.name}</b></a>`)}</div>
+    <section class="goods"><p class="kicker">Quick pick</p><h2>Popular Goods</h2>
+      <div class="tabs2"><a class="${!tab ? 'on' : ''}" href="#/">All</a>${cuis.map((c) => html`<a class="${tab === c.name ? 'on' : ''}" href="#/?tab=${encodeURIComponent(c.name)}">${c.name}</a>`)}</div>
+      <div class="goods__grid">${goods.slice(0, 8).map((m) => html`<div class="good"><a href="#/r/${m.restaurant_id}" class="good__img"><img loading="lazy" src="${m.image}" alt="${m.name}"></a>${stars5(rById[m.restaurant_id]?.rating)}
+        <b>${m.name}</b><p>${m.description}</p><span class="good__price">${money(m.price)}</span><button class="btn primary sm" data-act="add" data-id="${m.id}">Add to cart</button></div>`)}
+        ${goods.length ? '' : html`<p class="muted">No popular dishes in this category yet.</p>`}</div></section>` : ''}
+  <div class="section-title"><h2>${q.q ? `Results for “${q.q}”` : q.cuisine ? q.cuisine + ' restaurants' : 'Restaurants near you'}</h2>${landing ? '' : html`<a href="#/">← All food</a>`}</div>
+  <div class="row mb">${landing ? '' : html`<a class="chip ${!q.cuisine ? 'on' : ''}" href="#/">All</a>${cuis.map((c) => html`<a class="chip ${q.cuisine === c.name ? 'on' : ''}" href="#/?cuisine=${encodeURIComponent(c.name)}">${c.name}</a>`)}`}</div>
   ${list.length ? html`<div class="grid" style="--min:270px">${list.map(restCard)}</div>` : html`<div class="empty">Nothing found. <a href="#/">See all restaurants</a></div>`}`);
   el.querySelector('#s')?.addEventListener('submit', (e) => { e.preventDefault(); location.hash = '#/?q=' + encodeURIComponent(e.target.q.value); });
+  actions(el, { add: (btn) => { const m = pop.find((x) => x.id === +btn.dataset.id); const r = rById[m.restaurant_id]; if (!r?.is_open) return toast(`${m.restaurant} is closed right now`, 'err'); Basket.add(r, m); } });
 }
 
 async function restaurant({ id }, _, el) {

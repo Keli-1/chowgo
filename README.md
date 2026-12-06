@@ -1,5 +1,7 @@
 # ChowGo — Food delivery
 
+![Screenshot](docs/screenshot.webp)
+
 Order from local restaurants, pay with Paystack or cash, and track the order live from kitchen to doorstep.
 
 **Live demo:** https://keli-chowgo.onrender.com *(free hosting: the first visit after a quiet spell can take up to a minute to wake up, and demo data resets then)*
