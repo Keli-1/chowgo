@@ -20,7 +20,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 2px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-main#view { min-height: 70vh; padding: 28px 0 60px; }
+main#view { min-height: 70vh; padding: 28px 20px 60px; }
 .stack { display: grid; gap: 14px; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .between { justify-content: space-between; }
